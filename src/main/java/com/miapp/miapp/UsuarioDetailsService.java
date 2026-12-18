@@ -22,7 +22,8 @@ public class UsuarioDetailsService implements UserDetailsService {
 
         return User.withUsername(usuario.getEmail())
                 .password(usuario.getPassword())
-                .roles("USER")
+                .roles(usuario.getRol())
+                .disabled(!usuario.isActivo())
                 .build();
     }
 }

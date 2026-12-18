@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Administrador</title>
+</head>
+<body>
+<h1>Hola, <span th:text="${nombre}"></span> (Administrador)</h1>
+
+<h2>Dashboard</h2>
+<p>Aquí irán las métricas (Fase 6).</p>
+
+<h2>Menú</h2>
+<ul>
+    <li>Nuestros productos</li>
+    <li>Nuestros barberos</li>
+    <li>Acerca de nosotros</li>
+</ul>
+
+<form th:action="@{/logout}" method="post">
+    <button type="submit">Cerrar sesión</button>
+</form>
+</body>
+</html>

@@ -2,11 +2,16 @@
 <html lang="es" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
-    <title>Mi panel</title>
+    <title>Cliente</title>
 </head>
 <body>
-<h1>Hola, <span th:text="${nombre}"></span> 👋</h1>
-<p>Esta es tu área privada.</p>
+<h1>Hola, <span th:text="${nombre}"></span></h1>
+
+<h2>Menú</h2>
+<ul>
+    <li>Productos</li>
+    <li>Barberos y agendar cita</li>
+</ul>
 
 <form th:action="@{/logout}" method="post">
     <button type="submit">Cerrar sesión</button>
