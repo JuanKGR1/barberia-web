@@ -27,4 +27,19 @@ public class UsuarioService {
         usuario.setPassword(passwordEncoder.encode(form.getPassword()));
         repository.save(usuario);
     }
+
+    public void cambiarPassword(String email, String actual, String nueva) {
+        Usuario usuario = repository.findByEmail(email).orElseThrow();
+
+        if (!passwordEncoder.matches(actual, usuario.getPassword())) {
+            throw new IllegalArgumentException("La contraseña actual no es correcta");
+        }
+        if (passwordEncoder.matches(nueva, usuario.getPassword())) {
+            throw new IllegalArgumentException("La nueva contraseña debe ser distinta de la actual");
+        }
+
+        usuario.setPassword(passwordEncoder.encode(nueva));
+        usuario.setDebeCambiarPassword(false);
+        repository.save(usuario);
+    }
 }

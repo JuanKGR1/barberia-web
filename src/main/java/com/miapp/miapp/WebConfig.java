@@ -1,7 +1,8 @@
 package com.miapp.miapp;
-//hace que las imágenes de la carpeta uploads se puedan ver en el navegador.
+
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.web.servlet.config.annotation.InterceptorRegistry;
 import org.springframework.web.servlet.config.annotation.ResourceHandlerRegistry;
 import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
 
@@ -13,8 +14,22 @@ import java.nio.file.Paths;
 @Configuration
 public class WebConfig implements WebMvcConfigurer {
 
+    private final CambioPasswordInterceptor cambioPasswordInterceptor;
+
     @Value("${app.uploads.dir}")
     private String uploadsDir;
+
+    public WebConfig(CambioPasswordInterceptor cambioPasswordInterceptor) {
+        this.cambioPasswordInterceptor = cambioPasswordInterceptor;
+    }
+
+    @Override
+    public void addInterceptors(InterceptorRegistry registry) {
+        registry.addInterceptor(cambioPasswordInterceptor)
+                .excludePathPatterns("/cuenta/password", "/login", "/logout",
+                        "/uploads/**", "/css/**", "/js/**", "/images/**",
+                        "/favicon.ico", "/error");
+    }
 
     @Override
     public void addResourceHandlers(ResourceHandlerRegistry registry) {

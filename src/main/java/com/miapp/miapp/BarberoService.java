@@ -61,6 +61,7 @@ public class BarberoService {
         usuario.setEmail(email);
         usuario.setPassword(passwordEncoder.encode(temporal));
         usuario.setRol("BARBERO");
+        usuario.setDebeCambiarPassword(true);
         usuarioRepository.save(usuario);
 
         PerfilBarbero perfil = new PerfilBarbero();
@@ -97,6 +98,7 @@ public class BarberoService {
         Usuario usuario = buscar(id).getUsuario();
         String temporal = generarPasswordTemporal();
         usuario.setPassword(passwordEncoder.encode(temporal));
+        usuario.setDebeCambiarPassword(true);
         usuarioRepository.save(usuario);
         return temporal;
     }
