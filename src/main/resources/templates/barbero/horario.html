@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Mi horario</title>
+</head>
+<body>
+<h1>Mi horario</h1>
+<p><a th:href="@{/panel}">← Volver al inicio</a></p>
+
+<p th:if="${sinPerfil}">
+    Tu perfil aún no ha sido completado por el administrador, por eso todavía no puedes definir un horario.
+</p>
+
+<div th:unless="${sinPerfil}">
+    <p th:if="${mensaje}" th:text="${mensaje}"
+       style="background: #e8f5e9; padding: 10px;"></p>
+    <p th:if="${error}" th:text="${error}"
+       style="background: #ffebee; color: #c62828; padding: 10px;"></p>
+
+    <p>
+        <a th:if="${puedeRetroceder}" th:href="@{/barbero/horario(mes=${mesAnterior})}">← Anterior</a>
+        <strong th:text="${tituloMes}" style="margin: 0 15px;"></strong>
+        <a th:href="@{/barbero/horario(mes=${mesSiguiente})}">Siguiente →</a>
+    </p>
+
+    <form method="post" th:action="@{/barbero/horario/guardar}">
+        <input type="hidden" name="mes" th:value="${mes}">
+
+        <p>
+            <strong>1.</strong> Marca los días en el calendario.<br>
+            <strong>2.</strong> Elige tu horario:
+            desde
+            <select name="horaInicio">
+                <option th:each="h : ${horas}" th:value="${h}" th:text="${h}"
+                        th:selected="${h == '09:00'}"></option>
+            </select>
+            hasta
+            <select name="horaFin">
+                <option th:each="h : ${horas}" th:value="${h}" th:text="${h}"
+                        th:selected="${h == '18:00'}"></option>
+            </select>
+            <br>
+            <strong>3.</strong>
+            <button type="submit">Guardar horario en los días marcados</button>
+            <button type="submit" th:formaction="@{/barbero/horario/quitar}">
+                Quitar disponibilidad de los días marcados
+            </button>
+        </p>
+
+        <table border="1" cellpadding="6" style="border-collapse: collapse; text-align: center;">
+            <tr>
+                <th>Lun</th><th>Mar</th><th>Mié</th><th>Jue</th><th>Vie</th><th>Sáb</th><th>Dom</th>
+            </tr>
+            <tr th:each="semana : ${semanas}">
+                <td th:each="dia : ${semana}"
+                    th:style="${dia.pasado()
+                            ? 'width: 110px; height: 70px; vertical-align: top; color: #aaa;'
+                            : 'width: 110px; height: 70px; vertical-align: top;'}">
+                    <th:block th:if="${dia.delMes()}">
+                        <label>
+                            <input type="checkbox" name="fechas"
+                                   th:value="${dia.fecha()}" th:unless="${dia.pasado()}">
+                            <strong th:text="${dia.fecha().getDayOfMonth()}"></strong>
+                        </label>
+                        <div th:if="${dia.horario() != null}" th:text="${dia.horario()}"
+                             style="color: green; font-size: 0.85em;"></div>
+                        <div th:if="${dia.horario() == null and !dia.pasado()}"
+                             style="color: #999; font-size: 0.85em;">Sin horario</div>
+                    </th:block>
+                </td>
+            </tr>
+        </table>
+    </form>
+</div>
+</body>
+</html>
