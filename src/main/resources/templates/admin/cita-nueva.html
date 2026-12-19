@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Agendar cita</title>
+</head>
+<body>
+<h1>Agendar cita</h1>
+<p><a th:href="@{/admin/citas}">← Volver a las citas</a></p>
+
+<p th:if="${error}" th:text="${error}"
+   style="background: #ffebee; color: #c62828; padding: 10px;"></p>
+
+<form method="get" th:action="@{/admin/citas/nueva}">
+    <div>
+        <label>Cliente</label><br>
+        <select name="clienteId" required>
+            <option value="">-- Elige un cliente --</option>
+            <option th:each="c : ${clientes}" th:value="${c.id}"
+                    th:text="${c.nombre + ' (' + c.email + ')'}"
+                    th:selected="${c.id == clienteId}"></option>
+        </select>
+    </div>
+    <div>
+        <label>Barbero</label><br>
+        <select name="barberoId" required>
+            <option value="">-- Elige un barbero --</option>
+            <option th:each="b : ${barberos}" th:value="${b.id}"
+                    th:text="${b.usuario.nombre}"
+                    th:selected="${b.id == barberoId}"></option>
+        </select>
+    </div>
+    <div>
+        <label>Fecha</label><br>
+        <input type="date" name="fecha" th:value="${fecha}" th:min="${hoy}" required>
+    </div>
+    <button type="submit" style="margin-top: 10px;">Ver horas disponibles</button>
+</form>
+
+<div th:if="${horas != null}" style="margin-top: 25px;">
+    <h2>Horas disponibles</h2>
+
+    <p th:if="${#lists.isEmpty(horas)}">
+        Ese barbero no tiene horas libres en esa fecha.
+    </p>
+
+    <div style="display: flex; flex-wrap: wrap; gap: 10px;">
+        <form th:each="h : ${horas}" th:action="@{/admin/citas}" method="post"
+              onsubmit="return confirm('¿Agendar la cita?')">
+            <input type="hidden" name="clienteId" th:value="${clienteId}">
+            <input type="hidden" name="barberoId" th:value="${barberoId}">
+            <input type="hidden" name="fecha" th:value="${fecha}">
+            <input type="hidden" name="hora" th:value="${h}">
+            <button type="submit" th:text="${#temporals.format(h, 'HH:mm')}"
+                    style="padding: 10px 18px;"></button>
+        </form>
+    </div>
+</div>
+</body>
+</html>
