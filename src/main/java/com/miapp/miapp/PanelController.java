@@ -35,11 +35,6 @@ public class PanelController {
         };
     }
 
-    @GetMapping("/admin/inicio")
-    public String admin(Authentication auth, Model model) {
-        return vista(auth, model, "admin/inicio");
-    }
-
     @GetMapping("/barbero/inicio")
     public String barbero(@RequestParam(required = false)
                           @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate fecha,

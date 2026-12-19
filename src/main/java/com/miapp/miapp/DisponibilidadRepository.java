@@ -11,4 +11,5 @@ public interface DisponibilidadRepository extends JpaRepository<Disponibilidad, 
     List<Disponibilidad> findByBarberoIdAndFechaBetween(Integer barberoId, LocalDate desde, LocalDate hasta);
     Optional<Disponibilidad> findByBarberoIdAndFecha(Integer barberoId, LocalDate fecha);
     void deleteByBarberoIdAndFechaIn(Integer barberoId, Collection<LocalDate> fechas);
+    List<Disponibilidad> findByFecha(LocalDate fecha);
 }

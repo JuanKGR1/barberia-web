@@ -6,16 +6,60 @@
 </head>
 <body>
 <h1>Hola, <span th:text="${nombre}"></span> (Administrador)</h1>
+<p th:text="${fechaHoy}"></p>
 
 <h2>Dashboard</h2>
-<p>Aquí irán las métricas (Fase 6).</p>
+<div style="display: flex; gap: 20px; flex-wrap: wrap;">
+    <div style="border: 1px solid #ccc; padding: 15px; width: 170px; text-align: center;">
+        <div style="font-size: 2em;" th:text="${#lists.size(barberosHoy)}"></div>
+        Barberos disponibles hoy
+    </div>
+    <div style="border: 1px solid #ccc; padding: 15px; width: 170px; text-align: center;">
+        <div style="font-size: 2em;" th:text="${clientesHoy}"></div>
+        Clientes con cita hoy
+    </div>
+    <div style="border: 1px solid #ccc; padding: 15px; width: 170px; text-align: center;">
+        <div style="font-size: 2em;" th:text="${#lists.size(citasHoy)}"></div>
+        Citas agendadas hoy
+    </div>
+    <div style="border: 1px solid #ccc; padding: 15px; width: 170px; text-align: center;">
+        <div style="font-size: 2em;" th:text="${visitasHoy}"></div>
+        Visitas hoy
+        <div><small>Total: <span th:text="${visitasTotales}"></span></small></div>
+    </div>
+</div>
+
+<h3>Barberos de hoy</h3>
+<p th:if="${#lists.isEmpty(barberosHoy)}">Ningún barbero tiene horario definido para hoy.</p>
+<table border="1" cellpadding="8" style="border-collapse: collapse;"
+       th:unless="${#lists.isEmpty(barberosHoy)}">
+    <tr><th>Barbero</th><th>Horario</th><th>Horas libres</th></tr>
+    <tr th:each="b : ${barberosHoy}">
+        <td th:text="${b.nombre()}"></td>
+        <td th:text="${b.horario()}"></td>
+        <td th:text="${b.libres()}"></td>
+    </tr>
+</table>
+
+<h3>Citas de hoy</h3>
+<p th:if="${#lists.isEmpty(citasHoy)}">No hay citas agendadas para hoy.</p>
+<table border="1" cellpadding="8" style="border-collapse: collapse;"
+       th:unless="${#lists.isEmpty(citasHoy)}">
+    <tr><th>Hora</th><th>Barbero</th><th>Cliente</th></tr>
+    <tr th:each="c : ${citasHoy}">
+        <td th:text="${#temporals.format(c.hora, 'HH:mm')}"></td>
+        <td th:text="${c.barbero.usuario.nombre}"></td>
+        <td th:text="${c.cliente.nombre}"></td>
+    </tr>
+</table>
+<p><a th:href="@{/admin/citas}">Ver y gestionar todas las citas →</a></p>
 
 <h2>Menú</h2>
 <ul>
     <li><a th:href="@{/productos}">Nuestros productos</a></li>
     <li><a th:href="@{/admin/barberos}">Nuestros barberos</a></li>
     <li><a th:href="@{/admin/citas}">Citas</a></li>
-    <li>Acerca de nosotros</li>
+    <li><a th:href="@{/admin/acerca}">Acerca de nosotros</a></li>
 </ul>
 
 <form th:action="@{/logout}" method="post">

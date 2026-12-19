@@ -2,11 +2,23 @@
 <html lang="es" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
-    <title>Mi App</title>
+    <title th:text="${acerca.nombreNegocio}">Mi Barbería</title>
 </head>
 <body>
-<h1>Bienvenido a Mi App</h1>
-<a th:href="@{/login}">Iniciar sesión</a>
-<a th:href="@{/registro}">Registrarse</a>
+<h1 th:text="'Bienvenido a ' + ${acerca.nombreNegocio}"></h1>
+
+<p>
+    <a th:href="@{/login}">Iniciar sesión</a> |
+    <a th:href="@{/registro}">Registrarse</a>
+</p>
+
+<h2>Acerca de nosotros</h2>
+<p th:text="${acerca.descripcion}" style="white-space: pre-line;"></p>
+
+<ul>
+    <li><strong>Dirección:</strong> <span th:text="${acerca.direccion}"></span></li>
+    <li><strong>Teléfono:</strong> <span th:text="${acerca.telefono}"></span></li>
+    <li><strong>Horario de atención:</strong> <span th:text="${acerca.horarioAtencion}"></span></li>
+</ul>
 </body>
 </html>

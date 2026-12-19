@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Acerca de nosotros</title>
+</head>
+<body>
+<h1>Acerca de nosotros</h1>
+<p><a th:href="@{/panel}">← Volver al inicio</a> |
+    <a th:href="@{/}">Ver cómo queda la página de inicio</a></p>
+
+<p th:if="${mensaje}" th:text="${mensaje}"
+   style="background: #e8f5e9; padding: 10px;"></p>
+
+<form th:action="@{/admin/acerca}" th:object="${acercaForm}" method="post">
+    <div>
+        <label>Nombre del negocio</label><br>
+        <input type="text" th:field="*{nombreNegocio}" size="40">
+        <div th:if="${#fields.hasErrors('nombreNegocio')}" th:errors="*{nombreNegocio}" style="color: red;"></div>
+    </div>
+    <div>
+        <label>Descripción</label><br>
+        <textarea th:field="*{descripcion}" rows="6" cols="60"></textarea>
+        <div th:if="${#fields.hasErrors('descripcion')}" th:errors="*{descripcion}" style="color: red;"></div>
+    </div>
+    <div>
+        <label>Dirección</label><br>
+        <input type="text" th:field="*{direccion}" size="40">
+        <div th:if="${#fields.hasErrors('direccion')}" th:errors="*{direccion}" style="color: red;"></div>
+    </div>
+    <div>
+        <label>Teléfono</label><br>
+        <input type="text" th:field="*{telefono}" size="40">
+        <div th:if="${#fields.hasErrors('telefono')}" th:errors="*{telefono}" style="color: red;"></div>
+    </div>
+    <div>
+        <label>Horario de atención</label><br>
+        <input type="text" th:field="*{horarioAtencion}" size="40">
+        <div th:if="${#fields.hasErrors('horarioAtencion')}" th:errors="*{horarioAtencion}" style="color: red;"></div>
+    </div>
+    <button type="submit" style="margin-top: 10px;">Guardar</button>
+</form>
+</body>
+</html>
