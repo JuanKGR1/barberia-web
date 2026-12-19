@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Barberos</title>
+</head>
+<body>
+<h1>Nuestros barberos</h1>
+<p><a th:href="@{/panel}">← Volver al inicio</a></p>
+
+<p th:if="${mensaje}" th:text="${mensaje}"
+   style="background: #e8f5e9; padding: 10px;"></p>
+
+<p><a th:href="@{/admin/barberos/nuevo}">+ Agregar barbero</a></p>
+
+<p th:if="${#lists.isEmpty(barberos)}">Aún no hay barberos registrados.</p>
+
+<table border="1" cellpadding="8" th:unless="${#lists.isEmpty(barberos)}">
+    <tr>
+        <th>Foto</th><th>Nombre</th><th>Correo</th><th>Edad</th><th>Teléfono</th>
+        <th>Experiencia</th><th>Especialidad</th><th>Estado</th><th>Acciones</th>
+    </tr>
+    <tr th:each="b : ${barberos}">
+        <td>
+            <img th:src="@{/uploads/{f}(f=${b.foto})}" th:alt="${b.usuario.nombre}"
+                 width="60" height="60" style="object-fit: cover; border-radius: 50%;">
+        </td>
+        <td th:text="${b.usuario.nombre}"></td>
+        <td th:text="${b.usuario.email}"></td>
+        <td th:text="${b.edad}"></td>
+        <td th:text="${b.telefono}"></td>
+        <td><span th:text="${b.aniosExperiencia}"></span> años</td>
+        <td th:text="${b.especialidad}"></td>
+        <td th:text="${b.usuario.activo ? 'Activo' : 'Bloqueado'}"></td>
+        <td>
+            <a th:href="@{/admin/barberos/{id}/editar(id=${b.id})}">Editar</a>
+
+            <form th:action="@{/admin/barberos/{id}/estado(id=${b.id})}" method="post"
+                  style="display: inline;">
+                <button type="submit"
+                        th:text="${b.usuario.activo ? 'Bloquear' : 'Habilitar'}"></button>
+            </form>
+
+            <form th:action="@{/admin/barberos/{id}/reset(id=${b.id})}" method="post"
+                  style="display: inline;"
+                  onsubmit="return confirm('¿Generar una nueva contraseña temporal?')">
+                <button type="submit">Resetear contraseña</button>
+            </form>
+        </td>
+    </tr>
+</table>
+</body>
+</html>

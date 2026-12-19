@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Mi perfil</title>
+</head>
+<body>
+<h1>Mi perfil</h1>
+<p><a th:href="@{/panel}">← Volver al inicio</a></p>
+
+<p th:if="${perfil == null}">
+    Tu perfil aún no ha sido completado por el administrador.
+</p>
+
+<div th:if="${perfil != null}">
+    <img th:src="@{/uploads/{f}(f=${perfil.foto})}" th:alt="${perfil.usuario.nombre}"
+         width="150" height="150" style="object-fit: cover; border-radius: 50%;">
+    <h2 th:text="${perfil.usuario.nombre}"></h2>
+    <p><strong>Especialidad:</strong> <span th:text="${perfil.especialidad}"></span></p>
+    <p><strong>Experiencia:</strong> <span th:text="${perfil.aniosExperiencia}"></span> años</p>
+    <p><strong>Edad:</strong> <span th:text="${perfil.edad}"></span></p>
+    <p><strong>Teléfono:</strong> <span th:text="${perfil.telefono}"></span></p>
+    <p><strong>Correo:</strong> <span th:text="${perfil.usuario.email}"></span></p>
+    <p th:text="${perfil.descripcion}"></p>
+</div>
+</body>
+</html>

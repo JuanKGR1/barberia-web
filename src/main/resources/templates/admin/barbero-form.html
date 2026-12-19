@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Barbero</title>
+</head>
+<body>
+<h1 th:text="${esNuevo ? 'Agregar barbero' : 'Editar barbero'}"></h1>
+
+<p th:if="${errorGeneral}" th:text="${errorGeneral}" style="color: red;"></p>
+
+<form th:action="@{${action}}" th:object="${barberoForm}" method="post"
+      enctype="multipart/form-data">
+
+    <div>
+        <label>Nombre</label><br>
+        <input type="text" th:field="*{nombre}">
+        <div th:if="${#fields.hasErrors('nombre')}" th:errors="*{nombre}" style="color: red;"></div>
+    </div>
+
+    <div th:if="${esNuevo}">
+        <label>Correo (será su usuario para iniciar sesión)</label><br>
+        <input type="email" th:field="*{email}">
+        <div th:if="${#fields.hasErrors('email')}" th:errors="*{email}" style="color: red;"></div>
+    </div>
+
+    <div>
+        <label>Edad</label><br>
+        <input type="number" th:field="*{edad}">
+        <div th:if="${#fields.hasErrors('edad')}" th:errors="*{edad}" style="color: red;"></div>
+    </div>
+
+    <div>
+        <label>Teléfono</label><br>
+        <input type="text" th:field="*{telefono}">
+        <div th:if="${#fields.hasErrors('telefono')}" th:errors="*{telefono}" style="color: red;"></div>
+    </div>
+
+    <div>
+        <label>Años de experiencia</label><br>
+        <input type="number" th:field="*{aniosExperiencia}">
+        <div th:if="${#fields.hasErrors('aniosExperiencia')}" th:errors="*{aniosExperiencia}" style="color: red;"></div>
+    </div>
+
+    <div>
+        <label>Especialidad</label><br>
+        <input type="text" th:field="*{especialidad}">
+        <div th:if="${#fields.hasErrors('especialidad')}" th:errors="*{especialidad}" style="color: red;"></div>
+    </div>
+
+    <div>
+        <label>Descripción</label><br>
+        <textarea th:field="*{descripcion}" rows="4" cols="40"></textarea>
+        <div th:if="${#fields.hasErrors('descripcion')}" th:errors="*{descripcion}" style="color: red;"></div>
+    </div>
+
+    <div>
+        <label>Foto (JPG, PNG o WEBP, máx. 5 MB)</label><br>
+        <input type="file" name="foto" accept="image/jpeg,image/png,image/webp">
+        <small th:unless="${esNuevo}"><br>Déjala vacía para conservar la foto actual.</small>
+    </div>
+
+    <button type="submit">Guardar</button>
+</form>
+
+<p><a th:href="@{/admin/barberos}">Cancelar</a></p>
+</body>
+</html>
