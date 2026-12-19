@@ -7,8 +7,36 @@
 <body>
 <h1>Hola, <span th:text="${nombre}"></span> (Barbero)</h1>
 
-<h2>Mis citas de hoy</h2>
-<p>Aquí irá tu agenda del día (Fase 5).</p>
+<div th:if="${perfil != null}" style="display: flex; align-items: center; gap: 15px;">
+    <img th:src="@{/uploads/{f}(f=${perfil.foto})}" th:alt="${nombre}"
+         width="90" height="90" style="object-fit: cover; border-radius: 50%;">
+    <div>
+        <strong th:text="${perfil.especialidad}"></strong><br>
+        <span><span th:text="${perfil.aniosExperiencia}"></span> años de experiencia</span><br>
+        <a th:href="@{/barbero/perfil}">Ver mi perfil</a>
+    </div>
+</div>
+
+<p th:if="${perfil == null}">Tu perfil aún no ha sido completado por el administrador.</p>
+
+<h2>Mis citas</h2>
+<p>
+    <a th:href="@{/barbero/inicio(fecha=${anterior})}">← Día anterior</a>
+    <strong th:text="${tituloDia}" style="margin: 0 15px;"></strong>
+    <a th:href="@{/barbero/inicio(fecha=${siguiente})}">Día siguiente →</a>
+    <a th:unless="${esHoy}" th:href="@{/barbero/inicio}" style="margin-left: 15px;">Ir a hoy</a>
+</p>
+
+<p th:if="${#lists.isEmpty(citas)}">No tienes citas agendadas este día.</p>
+
+<table border="1" cellpadding="8" style="border-collapse: collapse;"
+       th:unless="${#lists.isEmpty(citas)}">
+    <tr><th>Hora</th><th>Cliente</th></tr>
+    <tr th:each="c : ${citas}">
+        <td th:text="${#temporals.format(c.hora, 'HH:mm')}"></td>
+        <td th:text="${c.cliente.nombre}"></td>
+    </tr>
+</table>
 
 <h2>Menú</h2>
 <ul>

@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Reservar cita</title>
+</head>
+<body>
+<h1>Reservar con <span th:text="${barbero.usuario.nombre}"></span></h1>
+<p><a th:href="@{/cliente/barberos}">← Volver a los barberos</a></p>
+<p>Elige un día. Los días en verde tienen horas libres.</p>
+
+<p>
+    <a th:if="${puedeRetroceder}"
+       th:href="@{/cliente/barberos/{id}/agenda(id=${barbero.id}, mes=${mesAnterior})}">← Anterior</a>
+    <strong th:text="${tituloMes}" style="margin: 0 15px;"></strong>
+    <a th:href="@{/cliente/barberos/{id}/agenda(id=${barbero.id}, mes=${mesSiguiente})}">Siguiente →</a>
+</p>
+
+<table border="1" cellpadding="6" style="border-collapse: collapse; text-align: center;">
+    <tr>
+        <th>Lun</th><th>Mar</th><th>Mié</th><th>Jue</th><th>Vie</th><th>Sáb</th><th>Dom</th>
+    </tr>
+    <tr th:each="semana : ${semanas}">
+        <td th:each="dia : ${semana}" style="width: 110px; height: 70px; vertical-align: top;">
+            <th:block th:if="${dia.delMes()}">
+                <a th:if="${dia.disponible()}"
+                   th:href="@{/cliente/barberos/{id}/horas(id=${barbero.id}, fecha=${dia.fecha()})}"
+                   style="display: block; background: #e8f5e9; padding: 6px; text-decoration: none;">
+                    <strong th:text="${dia.fecha().getDayOfMonth()}"></strong><br>
+                    <small><span th:text="${dia.libres()}"></span> libres</small>
+                </a>
+                <th:block th:unless="${dia.disponible()}">
+                    <span style="color: #aaa;" th:text="${dia.fecha().getDayOfMonth()}"></span>
+                    <div th:if="${dia.completo()}" style="color: #c62828; font-size: 0.85em;">
+                        Sin horas libres
+                    </div>
+                </th:block>
+            </th:block>
+        </td>
+    </tr>
+</table>
+</body>
+</html>

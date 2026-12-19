@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Mis citas</title>
+</head>
+<body>
+<h1>Mis citas</h1>
+<p><a th:href="@{/panel}">← Volver al inicio</a></p>
+
+<p th:if="${mensaje}" th:text="${mensaje}"
+   style="background: #e8f5e9; padding: 10px;"></p>
+<p th:if="${error}" th:text="${error}"
+   style="background: #ffebee; color: #c62828; padding: 10px;"></p>
+
+<p th:if="${#lists.isEmpty(citas)}">Todavía no tienes citas.</p>
+
+<table border="1" cellpadding="8" style="border-collapse: collapse;"
+       th:unless="${#lists.isEmpty(citas)}">
+    <tr>
+        <th>Fecha</th><th>Hora</th><th>Barbero</th><th>Estado</th><th></th>
+    </tr>
+    <tr th:each="c : ${citas}">
+        <td th:text="${#temporals.format(c.fecha, 'dd/MM/yyyy')}"></td>
+        <td th:text="${#temporals.format(c.hora, 'HH:mm')}"></td>
+        <td th:text="${c.barbero.usuario.nombre}"></td>
+        <td th:text="${c.estado == 'CANCELADA' ? 'Cancelada' : (c.pasada ? 'Pasada' : 'Agendada')}"></td>
+        <td>
+            <form th:if="${c.estado == 'AGENDADA' and !c.pasada}"
+                  th:action="@{/cliente/citas/{id}/cancelar(id=${c.id})}" method="post"
+                  onsubmit="return confirm('¿Cancelar esta cita?')">
+                <button type="submit">Cancelar</button>
+            </form>
+        </td>
+    </tr>
+</table>
+</body>
+</html>
