@@ -1,10 +1,10 @@
 <!DOCTYPE html>
 <html lang="es" xmlns:th="http://www.thymeleaf.org">
 <head>
-    <meta charset="UTF-8">
+    <meta charset="UTF-8"><th:block th:replace="~{fragments/layout :: recursos}"></th:block>
     <title>Barbero</title>
 </head>
-<body>
+<body class="privado"><div th:replace="~{fragments/layout :: cabeceraPrivada}"></div><div class="app"><div th:replace="~{fragments/layout :: lateral}"></div><main class="contenido">
 <h1>Hola, <span th:text="${nombre}"></span> (Barbero)</h1>
 
 <div th:if="${perfil != null}" style="display: flex; align-items: center; gap: 15px;">
@@ -38,16 +38,6 @@
     </tr>
 </table>
 
-<h2>Menú</h2>
-<ul>
-    <li><a th:href="@{/barbero/perfil}">Mi perfil</a></li>
-    <li><a th:href="@{/productos}">Nuestros productos</a></li>
-    <li><a th:href="@{/barbero/horario}">Mi horario</a></li>
-    <li><a th:href="@{/cuenta/password}">Cambiar contraseña</a></li>
-</ul>
 
-<form th:action="@{/logout}" method="post">
-    <button type="submit">Cerrar sesión</button>
-</form>
-</body>
+</main></div><div th:replace="~{fragments/layout :: pie}"></div></body>
 </html>

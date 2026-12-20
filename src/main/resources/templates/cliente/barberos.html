@@ -1,10 +1,10 @@
 <!DOCTYPE html>
 <html lang="es" xmlns:th="http://www.thymeleaf.org">
 <head>
-    <meta charset="UTF-8">
+    <meta charset="UTF-8"><th:block th:replace="~{fragments/layout :: recursos}"></th:block>
     <title>Nuestros barberos</title>
 </head>
-<body>
+<body class="privado"><div th:replace="~{fragments/layout :: cabeceraPrivada}"></div><div class="app"><div th:replace="~{fragments/layout :: lateral}"></div><main class="contenido">
 <h1>Nuestros barberos</h1>
 <p><a th:href="@{/panel}">← Volver al inicio</a></p>
 
@@ -24,5 +24,5 @@
         </div>
     </a>
 </div>
-</body>
+</main></div><div th:replace="~{fragments/layout :: pie}"></div></body>
 </html>

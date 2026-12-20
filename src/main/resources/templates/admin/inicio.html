@@ -1,10 +1,10 @@
 <!DOCTYPE html>
 <html lang="es" xmlns:th="http://www.thymeleaf.org">
 <head>
-    <meta charset="UTF-8">
+    <meta charset="UTF-8"><th:block th:replace="~{fragments/layout :: recursos}"></th:block><th:block th:replace="~{fragments/layout :: recursos}"></th:block>
     <title>Administrador</title>
 </head>
-<body>
+<body class="privado"><div th:replace="~{fragments/layout :: cabeceraPrivada}"></div><div class="app"><div th:replace="~{fragments/layout :: lateral}"></div><main class="contenido">
 <h1>Hola, <span th:text="${nombre}"></span> (Administrador)</h1>
 <p th:text="${fechaHoy}"></p>
 
@@ -54,18 +54,6 @@
 </table>
 <p><a th:href="@{/admin/citas}">Ver y gestionar todas las citas →</a></p>
 
-<h2>Menú</h2>
-<ul>
-    <li><a th:href="@{/productos}">Nuestros productos</a></li>
-    <li><a th:href="@{/admin/barberos}">Nuestros barberos</a></li>
-    <li><a th:href="@{/admin/citas}">Citas</a></li>
-    <li><a th:href="@{/admin/acerca}">Acerca de nosotros</a></li>
-    <li><a th:href="@{/cuenta/password}">Cambiar contraseña</a></li>
-    <li><a th:href="@{/admin/galeria}">Galería de trabajos</a></li>
-</ul>
 
-<form th:action="@{/logout}" method="post">
-    <button type="submit">Cerrar sesión</button>
-</form>
-</body>
+</main></div><div th:replace="~{fragments/layout :: pie}"></div></body>
 </html>

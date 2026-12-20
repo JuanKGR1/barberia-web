@@ -1,0 +1,188 @@
+<!-- Piezas compartidas por todas las pantallas -->
+
+<!-- Fuentes, íconos y estilos -->
+<th:block th:fragment="recursos">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" th:href="@{/css/estilos.css}">
+</th:block>
+
+<!-- Logo + nombre -->
+<a th:fragment="marca(destino)" class="marca" th:href="@{${destino}}">
+    <img th:if="${negocio.logo != null}" th:src="@{/uploads/{l}(l=${negocio.logo})}" alt="" class="marca-logo">
+    <i th:unless="${negocio.logo != null}" class="bi bi-scissors marca-icono"></i>
+    <span th:text="${negocio.nombreNegocio}">Barbería</span>
+</a>
+
+<!-- Cabecera de las páginas públicas -->
+<header th:fragment="cabeceraPublica" class="cab-publica">
+    <div class="cab-interior">
+        <th:block th:replace="~{fragments/layout :: marca('/')}"></th:block>
+        <nav class="cab-acciones">
+            <th:block th:if="${sesionIniciada}">
+                <a th:href="@{/panel}" class="btn btn-oro">
+                    <i class="bi bi-grid"></i><span>Mi panel</span>
+                </a>
+            </th:block>
+            <th:block th:unless="${sesionIniciada}">
+                <a th:href="@{/login}" class="btn btn-contorno">
+                    <i class="bi bi-box-arrow-in-right"></i><span>Iniciar sesión</span>
+                </a>
+                <a th:href="@{/registro}" class="btn btn-oro">
+                    <i class="bi bi-person-plus"></i><span>Registrarse</span>
+                </a>
+            </th:block>
+        </nav>
+    </div>
+</header>
+
+<!-- Cabecera cuando hay sesión iniciada -->
+<header th:fragment="cabeceraPrivada" class="cab-privada">
+    <button type="button" class="hamburguesa" aria-label="Abrir o cerrar el menú"
+            onclick="document.body.classList.toggle('menu-abierto')">
+        <i class="bi bi-list"></i>
+    </button>
+    <th:block th:replace="~{fragments/layout :: marca('/panel')}"></th:block>
+    <div class="cab-usuario">
+        <span class="usuario-nombre">
+            <i class="bi bi-person-circle"></i> <span th:text="${usuarioNombre}">Usuario</span>
+        </span>
+        <a th:href="@{/cuenta/password}" title="Cambiar contraseña">
+            <i class="bi bi-key"></i><span>Contraseña</span>
+        </a>
+        <form th:action="@{/logout}" method="post">
+            <button type="submit"><i class="bi bi-box-arrow-right"></i><span>Salir</span></button>
+        </form>
+    </div>
+</header>
+
+<!-- Barra lateral con las opciones de cada rol -->
+<aside th:fragment="lateral" class="lateral">
+    <p class="lateral-titulo">
+        <span th:text="${rol == 'ADMIN' ? 'Administrador' : (rol == 'BARBERO' ? 'Barbero' : 'Cliente')}">Rol</span>
+    </p>
+    <nav class="lateral-menu">
+        <th:block th:replace="~{fragments/layout :: enlacesRol}"></th:block>
+    </nav>
+</aside>
+
+<!-- Enlaces según el rol (se usan en la barra lateral y en el pie) -->
+<th:block th:fragment="enlacesRol">
+
+    <th:block th:if="${rol == 'ADMIN'}">
+        <a th:href="@{/admin/inicio}"
+           th:classappend="${#strings.startsWith(uriActual, '/admin/inicio')} ? 'activo'">
+            <i class="bi bi-speedometer2"></i><span>Panel</span></a>
+        <a th:href="@{/productos}"
+           th:classappend="${#strings.startsWith(uriActual, '/productos') or #strings.startsWith(uriActual, '/admin/productos')} ? 'activo'">
+            <i class="bi bi-box-seam"></i><span>Productos</span></a>
+        <a th:href="@{/admin/barberos}"
+           th:classappend="${#strings.startsWith(uriActual, '/admin/barberos')} ? 'activo'">
+            <i class="bi bi-people"></i><span>Barberos</span></a>
+        <a th:href="@{/admin/citas}"
+           th:classappend="${#strings.startsWith(uriActual, '/admin/citas')} ? 'activo'">
+            <i class="bi bi-calendar-check"></i><span>Citas</span></a>
+        <a th:href="@{/admin/galeria}"
+           th:classappend="${#strings.startsWith(uriActual, '/admin/galeria')} ? 'activo'">
+            <i class="bi bi-images"></i><span>Galería</span></a>
+        <a th:href="@{/admin/acerca}"
+           th:classappend="${#strings.startsWith(uriActual, '/admin/acerca')} ? 'activo'">
+            <i class="bi bi-info-circle"></i><span>Acerca de nosotros</span></a>
+    </th:block>
+
+    <th:block th:if="${rol == 'BARBERO'}">
+        <a th:href="@{/barbero/inicio}"
+           th:classappend="${#strings.startsWith(uriActual, '/barbero/inicio')} ? 'activo'">
+            <i class="bi bi-speedometer2"></i><span>Panel</span></a>
+        <a th:href="@{/barbero/perfil}"
+           th:classappend="${#strings.startsWith(uriActual, '/barbero/perfil')} ? 'activo'">
+            <i class="bi bi-person-badge"></i><span>Mi perfil</span></a>
+        <a th:href="@{/barbero/horario}"
+           th:classappend="${#strings.startsWith(uriActual, '/barbero/horario')} ? 'activo'">
+            <i class="bi bi-clock"></i><span>Mi horario</span></a>
+        <a th:href="@{/productos}"
+           th:classappend="${#strings.startsWith(uriActual, '/productos')} ? 'activo'">
+            <i class="bi bi-box-seam"></i><span>Productos</span></a>
+    </th:block>
+
+    <th:block th:if="${rol == 'CLIENTE'}">
+        <a th:href="@{/cliente/inicio}"
+           th:classappend="${#strings.startsWith(uriActual, '/cliente/inicio')} ? 'activo'">
+            <i class="bi bi-house"></i><span>Inicio</span></a>
+        <a th:href="@{/cliente/barberos}"
+           th:classappend="${#strings.startsWith(uriActual, '/cliente/barberos')} ? 'activo'">
+            <i class="bi bi-calendar-plus"></i><span>Reservar cita</span></a>
+        <a th:href="@{/cliente/citas}"
+           th:classappend="${#strings.startsWith(uriActual, '/cliente/citas')} ? 'activo'">
+            <i class="bi bi-calendar-event"></i><span>Mis citas</span></a>
+        <a th:href="@{/productos}"
+           th:classappend="${#strings.startsWith(uriActual, '/productos')} ? 'activo'">
+            <i class="bi bi-box-seam"></i><span>Productos</span></a>
+    </th:block>
+
+</th:block>
+
+<!-- Pie de página -->
+<footer th:fragment="pie" class="pie">
+    <div class="pie-grid">
+
+        <div class="pie-col">
+            <th:block th:replace="~{fragments/layout :: marca('/')}"></th:block>
+            <p class="pie-eslogan" th:if="${negocio.eslogan != null}" th:text="${negocio.eslogan}"></p>
+        </div>
+
+        <div class="pie-col">
+            <h4>Índice</h4>
+            <nav class="pie-enlaces">
+                <th:block th:if="${sesionIniciada}">
+                    <th:block th:replace="~{fragments/layout :: enlacesRol}"></th:block>
+                </th:block>
+                <th:block th:unless="${sesionIniciada}">
+                    <a th:href="@{/}">Inicio</a>
+                    <a th:href="@{/#acerca}">Acerca de nosotros</a>
+                    <a th:href="@{/#equipo}">Nuestro equipo</a>
+                    <a th:href="@{/login}">Iniciar sesión</a>
+                    <a th:href="@{/registro}">Registrarse</a>
+                </th:block>
+            </nav>
+        </div>
+
+        <div class="pie-col">
+            <h4>Contacto</h4>
+            <ul class="pie-contacto">
+                <li><i class="bi bi-geo-alt"></i><span th:text="${negocio.direccion}"></span></li>
+                <li><i class="bi bi-telephone"></i>
+                    <a th:href="'tel:' + ${negocio.telefono}" th:text="${negocio.telefono}"></a></li>
+                <li th:if="${negocio.correo != null}"><i class="bi bi-envelope"></i>
+                    <a th:href="'mailto:' + ${negocio.correo}" th:text="${negocio.correo}"></a></li>
+                <li><i class="bi bi-clock"></i><span th:text="${negocio.horarioAtencion}"></span></li>
+            </ul>
+        </div>
+
+        <div class="pie-col">
+            <h4>Síguenos</h4>
+            <div class="redes">
+                <a th:if="${negocio.instagram != null}" th:href="${negocio.instagram}"
+                   target="_blank" rel="noopener" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
+                <a th:if="${negocio.facebook != null}" th:href="${negocio.facebook}"
+                   target="_blank" rel="noopener" aria-label="Facebook"><i class="bi bi-facebook"></i></a>
+                <a th:if="${negocio.tiktok != null}" th:href="${negocio.tiktok}"
+                   target="_blank" rel="noopener" aria-label="TikTok"><i class="bi bi-tiktok"></i></a>
+                <a th:if="${negocio.whatsapp != null}" th:href="'https://wa.me/' + ${negocio.whatsapp}"
+                   target="_blank" rel="noopener" aria-label="WhatsApp"><i class="bi bi-whatsapp"></i></a>
+            </div>
+            <p class="pie-nota"
+               th:unless="${negocio.instagram != null or negocio.facebook != null or negocio.tiktok != null or negocio.whatsapp != null}">
+                Pronto compartiremos nuestras redes.
+            </p>
+        </div>
+    </div>
+
+    <div class="pie-copy">
+        © <span th:text="${#temporals.year(#temporals.createNow())}">2026</span>
+        <span th:text="${negocio.nombreNegocio}"></span>. Todos los derechos reservados.
+    </div>
+</footer>

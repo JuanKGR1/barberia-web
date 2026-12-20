@@ -8,12 +8,16 @@ import org.springframework.web.bind.annotation.GetMapping;
 @Controller
 public class HomeController {
 
-    private final AcercaService acercaService;
     private final VisitaService visitaService;
+    private final GaleriaService galeriaService;
+    private final BarberoService barberoService;
 
-    public HomeController(AcercaService acercaService, VisitaService visitaService) {
-        this.acercaService = acercaService;
+    public HomeController(VisitaService visitaService,
+                          GaleriaService galeriaService,
+                          BarberoService barberoService) {
         this.visitaService = visitaService;
+        this.galeriaService = galeriaService;
+        this.barberoService = barberoService;
     }
 
     @GetMapping("/")
@@ -23,7 +27,8 @@ public class HomeController {
             visitaService.registrar();
             session.setAttribute("visitaContada", true);
         }
-        model.addAttribute("acerca", acercaService.obtener());
+        model.addAttribute("galeria", galeriaService.listar());
+        model.addAttribute("equipo", barberoService.listarActivos());
         return "inicio";
     }
 }

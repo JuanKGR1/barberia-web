@@ -1,15 +1,15 @@
 <!DOCTYPE html>
 <html lang="es" xmlns:th="http://www.thymeleaf.org">
 <head>
-    <meta charset="UTF-8">
+    <meta charset="UTF-8"><th:block th:replace="~{fragments/layout :: recursos}"></th:block>
     <title>Agendar cita</title>
 </head>
-<body>
+<body class="privado"><div th:replace="~{fragments/layout :: cabeceraPrivada}"></div><div class="app"><div th:replace="~{fragments/layout :: lateral}"></div><main class="contenido">
 <h1>Agendar cita</h1>
 <p><a th:href="@{/admin/citas}">← Volver a las citas</a></p>
 
 <p th:if="${error}" th:text="${error}"
-   style="background: #ffebee; color: #c62828; padding: 10px;"></p>
+   class="alerta error"></p>
 
 <form method="get" th:action="@{/admin/citas/nueva}">
     <div>
@@ -56,5 +56,5 @@
         </form>
     </div>
 </div>
-</body>
+</main></div><div th:replace="~{fragments/layout :: pie}"></div></body>
 </html>

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <th:block th:replace="~{fragments/layout :: recursos}"></th:block>
+    <title>Ups, algo salió mal</title>
+</head>
+<body class="publico">
+<div th:replace="~{fragments/layout :: cabeceraPublica}"></div>
+
+<main class="error-pagina">
+    <section class="error-tarjeta">
+        <p class="error-codigo" th:text="${status}">404</p>
+
+        <h1 th:switch="${status}">
+            <span th:case="400">Solicitud no válida</span>
+            <span th:case="403">Acceso denegado</span>
+            <span th:case="404">Página no encontrada</span>
+            <span th:case="405">Acción no permitida</span>
+            <span th:case="413">Archivo demasiado grande</span>
+            <span th:case="500">Error del servidor</span>
+            <span th:case="*">Algo salió mal</span>
+        </h1>
+
+        <p class="error-texto" th:switch="${status}">
+            <span th:case="400">No pudimos procesar lo que enviaste. Revisa los datos e inténtalo de nuevo.</span>
+            <span th:case="403">No tienes permiso para ver esta página.</span>
+            <span th:case="404">La página que buscas no existe o fue movida.</span>
+            <span th:case="405">Esta dirección no admite la acción que intentaste realizar.</span>
+            <span th:case="413">El archivo que intentaste subir supera el tamaño permitido (5 MB).</span>
+            <span th:case="500">Ocurrió un problema de nuestro lado. Inténtalo de nuevo en unos minutos.</span>
+            <span th:case="*">Ocurrió un problema inesperado. Puedes volver a la página principal.</span>
+        </p>
+
+        <div class="error-acciones">
+            <a th:href="@{/}" class="btn btn-oro btn-grande">
+                <i class="bi bi-house"></i> Ir a la página principal
+            </a>
+            <a th:if="${sesionIniciada}" th:href="@{/panel}" class="btn btn-grande">
+                <i class="bi bi-grid"></i> Ir a mi panel
+            </a>
+        </div>
+    </section>
+</main>
+
+<div th:replace="~{fragments/layout :: pie}"></div>
+</body>
+</html>

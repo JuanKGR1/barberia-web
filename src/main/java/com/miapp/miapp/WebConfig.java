@@ -27,7 +27,7 @@ public class WebConfig implements WebMvcConfigurer {
     public void addInterceptors(InterceptorRegistry registry) {
         registry.addInterceptor(cambioPasswordInterceptor)
                 .excludePathPatterns("/cuenta/password", "/login", "/logout",
-                        "/uploads/**", "/css/**", "/js/**", "/images/**",
+                        "/uploads/**", "/css/**", "/static/js/**", "/images/**",
                         "/favicon.ico", "/error");
     }
 

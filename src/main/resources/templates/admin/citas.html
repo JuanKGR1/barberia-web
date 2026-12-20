@@ -1,18 +1,18 @@
 <!DOCTYPE html>
 <html lang="es" xmlns:th="http://www.thymeleaf.org">
 <head>
-    <meta charset="UTF-8">
+    <meta charset="UTF-8"><th:block th:replace="~{fragments/layout :: recursos}"></th:block>
     <title>Citas</title>
 </head>
-<body>
+<body class="privado"><div th:replace="~{fragments/layout :: cabeceraPrivada}"></div><div class="app"><div th:replace="~{fragments/layout :: lateral}"></div><main class="contenido">
 <h1>Citas</h1>
 <p><a th:href="@{/panel}">← Volver al inicio</a></p>
 <p><a th:href="@{/admin/citas/nueva}">+ Agendar cita</a></p>
 
 <p th:if="${mensaje}" th:text="${mensaje}"
-   style="background: #e8f5e9; padding: 10px;"></p>
+   class="alerta exito"></p>
 <p th:if="${error}" th:text="${error}"
-   style="background: #ffebee; color: #c62828; padding: 10px;"></p>
+   class="alerta error"></p>
 
 <p>
     <a th:href="@{/admin/citas(fecha=${anterior})}">← Día anterior</a>
@@ -51,5 +51,5 @@
         </td>
     </tr>
 </table>
-</body>
+</main></div><div th:replace="~{fragments/layout :: pie}"></div></body>
 </html>

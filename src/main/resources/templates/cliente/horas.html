@@ -1,10 +1,10 @@
 <!DOCTYPE html>
 <html lang="es" xmlns:th="http://www.thymeleaf.org">
 <head>
-    <meta charset="UTF-8">
+    <meta charset="UTF-8"><th:block th:replace="~{fragments/layout :: recursos}"></th:block>
     <title>Elegir hora</title>
 </head>
-<body>
+<body class="privado"><div th:replace="~{fragments/layout :: cabeceraPrivada}"></div><div class="app"><div th:replace="~{fragments/layout :: lateral}"></div><main class="contenido">
 <h1>Reservar cita</h1>
 <p>
     <a th:href="@{/cliente/barberos/{id}/agenda(id=${barbero.id}, mes=${mes})}">← Volver al calendario</a>
@@ -14,7 +14,7 @@
 <p><strong th:text="${fechaTexto}"></strong></p>
 
 <p th:if="${error}" th:text="${error}"
-   style="background: #ffebee; color: #c62828; padding: 10px;"></p>
+   class="alerta error"></p>
 
 <p th:if="${#lists.isEmpty(horas)}">No hay horas disponibles este día.</p>
 
@@ -30,5 +30,5 @@
                 style="padding: 10px 18px;"></button>
     </form>
 </div>
-</body>
+</main></div><div th:replace="~{fragments/layout :: pie}"></div></body>
 </html>

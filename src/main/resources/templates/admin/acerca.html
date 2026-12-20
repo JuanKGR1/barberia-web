@@ -1,17 +1,17 @@
 <!DOCTYPE html>
 <html lang="es" xmlns:th="http://www.thymeleaf.org">
 <head>
-    <meta charset="UTF-8">
+    <meta charset="UTF-8"><th:block th:replace="~{fragments/layout :: recursos}"></th:block>
     <title>Acerca de nosotros</title>
 </head>
-<body>
+<body class="privado"><div th:replace="~{fragments/layout :: cabeceraPrivada}"></div><div class="app"><div th:replace="~{fragments/layout :: lateral}"></div><main class="contenido">
 <h1>Acerca de nosotros</h1>
 <p><a th:href="@{/panel}">← Volver al inicio</a></p>
 
 <p th:if="${mensaje}" th:text="${mensaje}"
-   style="background: #e8f5e9; padding: 10px;"></p>
+   class="alerta exito"></p>
 <p th:if="${errorGeneral}" th:text="${errorGeneral}"
-   style="background: #ffebee; color: #c62828; padding: 10px;"></p>
+   class="alerta error"></p>
 
 <form th:action="@{/admin/acerca}" th:object="${acercaForm}" method="post"
       enctype="multipart/form-data">
@@ -30,17 +30,17 @@
     <div>
         <label>Nombre del negocio</label><br>
         <input type="text" th:field="*{nombreNegocio}" size="40">
-        <div th:if="${#fields.hasErrors('nombreNegocio')}" th:errors="*{nombreNegocio}" style="color: red;"></div>
+        <div th:if="${#fields.hasErrors('nombreNegocio')}" th:errors="*{nombreNegocio}" class="error-campo"></div>
     </div>
     <div>
         <label>Eslogan (opcional, una frase corta)</label><br>
         <input type="text" th:field="*{eslogan}" size="40">
-        <div th:if="${#fields.hasErrors('eslogan')}" th:errors="*{eslogan}" style="color: red;"></div>
+        <div th:if="${#fields.hasErrors('eslogan')}" th:errors="*{eslogan}" class="error-campo"></div>
     </div>
     <div>
         <label>Descripción</label><br>
         <textarea th:field="*{descripcion}" rows="6" cols="60"></textarea>
-        <div th:if="${#fields.hasErrors('descripcion')}" th:errors="*{descripcion}" style="color: red;"></div>
+        <div th:if="${#fields.hasErrors('descripcion')}" th:errors="*{descripcion}" class="error-campo"></div>
     </div>
 
     <h2>Contacto</h2>
@@ -48,22 +48,22 @@
     <div>
         <label>Dirección</label><br>
         <input type="text" th:field="*{direccion}" size="40">
-        <div th:if="${#fields.hasErrors('direccion')}" th:errors="*{direccion}" style="color: red;"></div>
+        <div th:if="${#fields.hasErrors('direccion')}" th:errors="*{direccion}" class="error-campo"></div>
     </div>
     <div>
         <label>Teléfono</label><br>
         <input type="text" th:field="*{telefono}" size="40">
-        <div th:if="${#fields.hasErrors('telefono')}" th:errors="*{telefono}" style="color: red;"></div>
+        <div th:if="${#fields.hasErrors('telefono')}" th:errors="*{telefono}" class="error-campo"></div>
     </div>
     <div>
         <label>Correo (opcional)</label><br>
         <input type="text" th:field="*{correo}" size="40">
-        <div th:if="${#fields.hasErrors('correo')}" th:errors="*{correo}" style="color: red;"></div>
+        <div th:if="${#fields.hasErrors('correo')}" th:errors="*{correo}" class="error-campo"></div>
     </div>
     <div>
         <label>Horario de atención</label><br>
         <input type="text" th:field="*{horarioAtencion}" size="40">
-        <div th:if="${#fields.hasErrors('horarioAtencion')}" th:errors="*{horarioAtencion}" style="color: red;"></div>
+        <div th:if="${#fields.hasErrors('horarioAtencion')}" th:errors="*{horarioAtencion}" class="error-campo"></div>
     </div>
 
     <h2>Redes sociales (todas opcionales)</h2>
@@ -71,25 +71,25 @@
     <div>
         <label>Instagram (enlace completo, por ejemplo https://instagram.com/tuusuario)</label><br>
         <input type="text" th:field="*{instagram}" size="40">
-        <div th:if="${#fields.hasErrors('instagram')}" th:errors="*{instagram}" style="color: red;"></div>
+        <div th:if="${#fields.hasErrors('instagram')}" th:errors="*{instagram}" class="error-campo"></div>
     </div>
     <div>
         <label>Facebook (enlace completo)</label><br>
         <input type="text" th:field="*{facebook}" size="40">
-        <div th:if="${#fields.hasErrors('facebook')}" th:errors="*{facebook}" style="color: red;"></div>
+        <div th:if="${#fields.hasErrors('facebook')}" th:errors="*{facebook}" class="error-campo"></div>
     </div>
     <div>
         <label>TikTok (enlace completo)</label><br>
         <input type="text" th:field="*{tiktok}" size="40">
-        <div th:if="${#fields.hasErrors('tiktok')}" th:errors="*{tiktok}" style="color: red;"></div>
+        <div th:if="${#fields.hasErrors('tiktok')}" th:errors="*{tiktok}" class="error-campo"></div>
     </div>
     <div>
         <label>WhatsApp (solo números con código de país, sin + ni espacios; ej.: 573001234567)</label><br>
         <input type="text" th:field="*{whatsapp}" size="40">
-        <div th:if="${#fields.hasErrors('whatsapp')}" th:errors="*{whatsapp}" style="color: red;"></div>
+        <div th:if="${#fields.hasErrors('whatsapp')}" th:errors="*{whatsapp}" class="error-campo"></div>
     </div>
 
     <button type="submit" style="margin-top: 10px;">Guardar</button>
 </form>
-</body>
+</main></div><div th:replace="~{fragments/layout :: pie}"></div></body>
 </html>

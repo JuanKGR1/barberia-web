@@ -2,34 +2,44 @@
 <html lang="es" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
-    <title>Registro</title>
+    <th:block th:replace="~{fragments/layout :: recursos}"></th:block>
+    <title>Crear cuenta</title>
 </head>
-<body>
-<h1>Crear cuenta</h1>
+<body class="publico">
+<div th:replace="~{fragments/layout :: cabeceraPublica}"></div>
 
-<p th:if="${param.exito}" style="color: green;">
-    ¡Cuenta creada con éxito!
-</p>
+<main class="auth">
+    <section class="auth-card">
+        <h1>Crear cuenta</h1>
+        <p class="auth-sub">Regístrate para reservar tus citas en línea.</p>
 
-<form th:action="@{/registro}" th:object="${registroForm}" method="post">
-    <div>
-        <label>Nombre</label><br>
-        <input type="text" th:field="*{nombre}">
-        <div th:if="${#fields.hasErrors('nombre')}" th:errors="*{nombre}" style="color: red;"></div>
-    </div>
-    <div>
-        <label>Correo</label><br>
-        <input type="email" th:field="*{email}">
-        <div th:if="${#fields.hasErrors('email')}" th:errors="*{email}" style="color: red;"></div>
-    </div>
-    <div>
-        <label>Contraseña</label><br>
-        <input type="password" th:field="*{password}">
-        <div th:if="${#fields.hasErrors('password')}" th:errors="*{password}" style="color: red;"></div>
-    </div>
-    <button type="submit">Registrarme</button>
-</form>
+        <p th:if="${param.exito}" class="alerta exito">
+            ¡Cuenta creada con éxito! <a th:href="@{/login}">Inicia sesión</a>
+        </p>
 
-<p><a th:href="@{/}">Volver al inicio</a></p>
+        <form th:action="@{/registro}" th:object="${registroForm}" method="post">
+            <div class="campo">
+                <label for="nombre">Nombre</label>
+                <input type="text" id="nombre" th:field="*{nombre}">
+                <div th:if="${#fields.hasErrors('nombre')}" th:errors="*{nombre}" class="error-campo"></div>
+            </div>
+            <div class="campo">
+                <label for="email">Correo</label>
+                <input type="email" id="email" th:field="*{email}">
+                <div th:if="${#fields.hasErrors('email')}" th:errors="*{email}" class="error-campo"></div>
+            </div>
+            <div class="campo">
+                <label for="password">Contraseña (mínimo 8 caracteres)</label>
+                <input type="password" id="password" th:field="*{password}">
+                <div th:if="${#fields.hasErrors('password')}" th:errors="*{password}" class="error-campo"></div>
+            </div>
+            <button type="submit" class="btn-oro btn-bloque">Registrarme</button>
+        </form>
+
+        <p class="auth-pie">¿Ya tienes cuenta? <a th:href="@{/login}">Inicia sesión</a></p>
+    </section>
+</main>
+
+<div th:replace="~{fragments/layout :: pie}"></div>
 </body>
 </html>

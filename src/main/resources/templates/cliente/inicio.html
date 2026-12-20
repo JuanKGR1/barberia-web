@@ -2,21 +2,29 @@
 <html lang="es" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
-    <title>Cliente</title>
+    <th:block th:replace="~{fragments/layout :: recursos}"></th:block>
+    <title>Inicio</title>
 </head>
-<body>
-<h1>Hola, <span th:text="${nombre}"></span></h1>
+<body class="privado"><div th:replace="~{fragments/layout :: cabeceraPrivada}"></div><div class="app"><div th:replace="~{fragments/layout :: lateral}"></div><main class="contenido">
+    <h1>Hola, <span th:text="${nombre}"></span></h1>
+    <p class="subtitulo">¿Qué quieres hacer hoy?</p>
 
-<h2>Menú</h2>
-<ul>
-    <li><a th:href="@{/productos}">Productos</a></li>
-    <li><a th:href="@{/cliente/barberos}">Barberos y agendar cita</a></li>
-    <li><a th:href="@{/cliente/citas}">Mis citas</a></li>
-    <li><a th:href="@{/cuenta/password}">Cambiar contraseña</a></li>
-</ul>
-
-<form th:action="@{/logout}" method="post">
-    <button type="submit">Cerrar sesión</button>
-</form>
-</body>
+    <div class="acciones">
+        <a class="accion" th:href="@{/cliente/barberos}">
+            <i class="bi bi-calendar-plus"></i>
+            <strong>Reservar una cita</strong>
+            <span>Elige tu barbero, el día y la hora.</span>
+        </a>
+        <a class="accion" th:href="@{/cliente/citas}">
+            <i class="bi bi-calendar-event"></i>
+            <strong>Mis citas</strong>
+            <span>Consulta o cancela tus reservas.</span>
+        </a>
+        <a class="accion" th:href="@{/productos}">
+            <i class="bi bi-box-seam"></i>
+            <strong>Productos</strong>
+            <span>Mira lo que tenemos a la venta.</span>
+        </a>
+    </div>
+</main></div><div th:replace="~{fragments/layout :: pie}"></div></body>
 </html>

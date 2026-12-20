@@ -2,23 +2,125 @@
 <html lang="es" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
-    <title th:text="${acerca.nombreNegocio}">Mi Barbería</title>
+    <th:block th:replace="~{fragments/layout :: recursos}"></th:block>
+    <title th:text="${negocio.nombreNegocio}">Barbería</title>
 </head>
-<body>
-<h1 th:text="'Bienvenido a ' + ${acerca.nombreNegocio}"></h1>
+<body class="publico">
+<div th:replace="~{fragments/layout :: cabeceraPublica}"></div>
 
-<p>
-    <a th:href="@{/login}">Iniciar sesión</a> |
-    <a th:href="@{/registro}">Registrarse</a>
-</p>
+<!-- Portada con carrusel -->
+<section class="hero">
+    <div class="slides" th:unless="${#lists.isEmpty(galeria)}">
+        <figure class="slide" th:each="f, it : ${galeria}" th:classappend="${it.first} ? 'activa'">
+            <img th:src="@{/uploads/{x}(x=${f.imagen})}"
+                 th:alt="${f.descripcion} ?: 'Trabajo realizado en la barbería'">
+        </figure>
+    </div>
 
-<h2>Acerca de nosotros</h2>
-<p th:text="${acerca.descripcion}" style="white-space: pre-line;"></p>
+    <div class="hero-contenido">
+        <p class="hero-etiqueta"><i class="bi bi-scissors"></i> Barbería</p>
+        <h1 th:text="${negocio.nombreNegocio}"></h1>
+        <p class="hero-texto"
+           th:text="${negocio.eslogan} ?: 'Reserva tu cita en línea con el barbero que prefieras'"></p>
+        <div class="hero-botones">
+            <a th:href="@{${sesionIniciada ? '/panel' : '/registro'}}" class="btn btn-oro btn-grande">
+                <i class="bi bi-calendar-check"></i> Reservar mi cita
+            </a>
+            <a href="#acerca" class="btn btn-contorno btn-grande">Conocer más</a>
+        </div>
+    </div>
 
-<ul>
-    <li><strong>Dirección:</strong> <span th:text="${acerca.direccion}"></span></li>
-    <li><strong>Teléfono:</strong> <span th:text="${acerca.telefono}"></span></li>
-    <li><strong>Horario de atención:</strong> <span th:text="${acerca.horarioAtencion}"></span></li>
-</ul>
+    <button type="button" class="hero-control prev" aria-label="Foto anterior"
+            th:if="${#lists.size(galeria) > 1}"><i class="bi bi-chevron-left"></i></button>
+    <button type="button" class="hero-control next" aria-label="Foto siguiente"
+            th:if="${#lists.size(galeria) > 1}"><i class="bi bi-chevron-right"></i></button>
+    <div class="hero-puntos" th:if="${#lists.size(galeria) > 1}">
+        <button type="button" class="punto" th:each="f, it : ${galeria}"
+                th:classappend="${it.first} ? 'activo'"
+                th:attr="aria-label=|Ir a la foto ${it.count}|"></button>
+    </div>
+    <button type="button" class="hero-pausa" aria-label="Pausar el carrusel"
+            th:if="${#lists.size(galeria) > 1}"><i class="bi bi-pause-fill"></i></button>
+</section>
+
+<!-- Por qué reservar aquí -->
+<section class="seccion">
+    <div class="seccion-interior">
+        <h2 class="titulo-seccion">Reserva a tu manera</h2>
+        <p class="subtitulo-seccion">Sin llamadas ni esperas: tú decides con quién, cuándo y a qué hora.</p>
+        <div class="rejilla">
+            <div class="caracteristica">
+                <i class="bi bi-calendar-check"></i>
+                <h3>Reserva en línea</h3>
+                <p>Elige el día y la hora disponibles y recibe tu cita al instante.</p>
+            </div>
+            <div class="caracteristica">
+                <i class="bi bi-person-check"></i>
+                <h3>Tú eliges a tu barbero</h3>
+                <p>Conoce a cada barbero, su especialidad y su experiencia antes de reservar.</p>
+            </div>
+            <div class="caracteristica">
+                <i class="bi bi-clock-history"></i>
+                <h3>Tu hora asegurada</h3>
+                <p>Cada cita es una hora reservada solo para ti, y puedes cancelarla cuando lo necesites.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Acerca de nosotros -->
+<section class="seccion" id="acerca" style="padding-top: 0;">
+    <div class="seccion-interior">
+        <h2 class="titulo-seccion">Acerca de nosotros</h2>
+        <p class="subtitulo-seccion"></p>
+        <div class="acerca-grid">
+            <div class="acerca-texto">
+                <p th:text="${negocio.descripcion}"></p>
+            </div>
+            <div class="tarjeta-info">
+                <h3>Visítanos</h3>
+                <ul>
+                    <li><i class="bi bi-geo-alt"></i><span th:text="${negocio.direccion}"></span></li>
+                    <li><i class="bi bi-telephone"></i><span th:text="${negocio.telefono}"></span></li>
+                    <li th:if="${negocio.correo != null}">
+                        <i class="bi bi-envelope"></i><span th:text="${negocio.correo}"></span></li>
+                    <li><i class="bi bi-clock"></i><span th:text="${negocio.horarioAtencion}"></span></li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Equipo -->
+<section class="seccion seccion-oscura" id="equipo" th:unless="${#lists.isEmpty(equipo)}">
+    <div class="seccion-interior">
+        <h2 class="titulo-seccion">Nuestro equipo</h2>
+        <p class="subtitulo-seccion">Conoce a los barberos que cuidarán de tu estilo.</p>
+        <div class="rejilla">
+            <article class="equipo-card" th:each="b : ${equipo}">
+                <img th:src="@{/uploads/{f}(f=${b.foto})}" th:alt="${b.usuario.nombre}">
+                <div class="cuerpo">
+                    <h3 th:text="${b.usuario.nombre}"></h3>
+                    <p class="especialidad" th:text="${b.especialidad}"></p>
+                    <p class="exp"><span th:text="${b.aniosExperiencia}"></span> años de experiencia</p>
+                    <p class="desc" th:text="${b.descripcion}"></p>
+                </div>
+            </article>
+        </div>
+    </div>
+</section>
+
+<!-- Invitación final -->
+<section class="banda-cta">
+    <h2>¿Listo para tu próximo corte?</h2>
+    <p>Reserva tu cita en menos de un minuto.</p>
+    <a th:href="@{${sesionIniciada ? '/panel' : '/registro'}}" class="btn btn-grande">
+        <i class="bi bi-calendar-check"></i> Reservar ahora
+    </a>
+</section>
+
+<div th:replace="~{fragments/layout :: pie}"></div>
+
+<script th:src="@{/js/carrusel.js}"></script>
 </body>
 </html>
