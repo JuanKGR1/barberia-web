@@ -6,23 +6,45 @@
 </head>
 <body>
 <h1>Acerca de nosotros</h1>
-<p><a th:href="@{/panel}">← Volver al inicio</a> |
-    <a th:href="@{/}">Ver cómo queda la página de inicio</a></p>
+<p><a th:href="@{/panel}">← Volver al inicio</a></p>
 
 <p th:if="${mensaje}" th:text="${mensaje}"
    style="background: #e8f5e9; padding: 10px;"></p>
+<p th:if="${errorGeneral}" th:text="${errorGeneral}"
+   style="background: #ffebee; color: #c62828; padding: 10px;"></p>
 
-<form th:action="@{/admin/acerca}" th:object="${acercaForm}" method="post">
+<form th:action="@{/admin/acerca}" th:object="${acercaForm}" method="post"
+      enctype="multipart/form-data">
+
+    <h2>Identidad</h2>
+
+    <div>
+        <label>Logo (PNG, JPG o WEBP, máx. 5 MB; el PNG con fondo transparente se ve mejor)</label><br>
+        <img th:if="${logoActual != null}" th:src="@{/uploads/{f}(f=${logoActual})}"
+             alt="Logo actual" height="70"><br th:if="${logoActual != null}">
+        <input type="file" name="logo" accept="image/jpeg,image/png,image/webp">
+        <div th:if="${logoActual != null}">
+            <label><input type="checkbox" name="quitarLogo" value="true"> Quitar el logo actual</label>
+        </div>
+    </div>
     <div>
         <label>Nombre del negocio</label><br>
         <input type="text" th:field="*{nombreNegocio}" size="40">
         <div th:if="${#fields.hasErrors('nombreNegocio')}" th:errors="*{nombreNegocio}" style="color: red;"></div>
     </div>
     <div>
+        <label>Eslogan (opcional, una frase corta)</label><br>
+        <input type="text" th:field="*{eslogan}" size="40">
+        <div th:if="${#fields.hasErrors('eslogan')}" th:errors="*{eslogan}" style="color: red;"></div>
+    </div>
+    <div>
         <label>Descripción</label><br>
         <textarea th:field="*{descripcion}" rows="6" cols="60"></textarea>
         <div th:if="${#fields.hasErrors('descripcion')}" th:errors="*{descripcion}" style="color: red;"></div>
     </div>
+
+    <h2>Contacto</h2>
+
     <div>
         <label>Dirección</label><br>
         <input type="text" th:field="*{direccion}" size="40">
@@ -34,10 +56,39 @@
         <div th:if="${#fields.hasErrors('telefono')}" th:errors="*{telefono}" style="color: red;"></div>
     </div>
     <div>
+        <label>Correo (opcional)</label><br>
+        <input type="text" th:field="*{correo}" size="40">
+        <div th:if="${#fields.hasErrors('correo')}" th:errors="*{correo}" style="color: red;"></div>
+    </div>
+    <div>
         <label>Horario de atención</label><br>
         <input type="text" th:field="*{horarioAtencion}" size="40">
         <div th:if="${#fields.hasErrors('horarioAtencion')}" th:errors="*{horarioAtencion}" style="color: red;"></div>
     </div>
+
+    <h2>Redes sociales (todas opcionales)</h2>
+
+    <div>
+        <label>Instagram (enlace completo, por ejemplo https://instagram.com/tuusuario)</label><br>
+        <input type="text" th:field="*{instagram}" size="40">
+        <div th:if="${#fields.hasErrors('instagram')}" th:errors="*{instagram}" style="color: red;"></div>
+    </div>
+    <div>
+        <label>Facebook (enlace completo)</label><br>
+        <input type="text" th:field="*{facebook}" size="40">
+        <div th:if="${#fields.hasErrors('facebook')}" th:errors="*{facebook}" style="color: red;"></div>
+    </div>
+    <div>
+        <label>TikTok (enlace completo)</label><br>
+        <input type="text" th:field="*{tiktok}" size="40">
+        <div th:if="${#fields.hasErrors('tiktok')}" th:errors="*{tiktok}" style="color: red;"></div>
+    </div>
+    <div>
+        <label>WhatsApp (solo números con código de país, sin + ni espacios; ej.: 573001234567)</label><br>
+        <input type="text" th:field="*{whatsapp}" size="40">
+        <div th:if="${#fields.hasErrors('whatsapp')}" th:errors="*{whatsapp}" style="color: red;"></div>
+    </div>
+
     <button type="submit" style="margin-top: 10px;">Guardar</button>
 </form>
 </body>

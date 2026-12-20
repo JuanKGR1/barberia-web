@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Galería de trabajos</title>
+</head>
+<body>
+<h1>Galería de trabajos</h1>
+<p><a th:href="@{/panel}">← Volver al inicio</a></p>
+<p>
+    Estas fotos aparecerán en el carrusel de la página de inicio. Puedes subir hasta
+    <strong th:text="${maximo}"></strong>. Lo ideal son fotos horizontales de buena calidad.
+</p>
+
+<p th:if="${mensaje}" th:text="${mensaje}"
+   style="background: #e8f5e9; padding: 10px;"></p>
+<p th:if="${error}" th:text="${error}"
+   style="background: #ffebee; color: #c62828; padding: 10px;"></p>
+
+<form th:action="@{/admin/galeria}" method="post" enctype="multipart/form-data">
+    <div>
+        <label>Foto (JPG, PNG o WEBP, máx. 5 MB)</label><br>
+        <input type="file" name="foto" accept="image/jpeg,image/png,image/webp" required>
+    </div>
+    <div>
+        <label>Descripción (opcional)</label><br>
+        <input type="text" name="descripcion" maxlength="150" size="40">
+    </div>
+    <button type="submit" style="margin-top: 10px;">Agregar foto</button>
+</form>
+
+<h2>Fotos actuales</h2>
+<p th:if="${#lists.isEmpty(fotos)}">Todavía no has subido fotos.</p>
+
+<div style="display: flex; flex-wrap: wrap; gap: 20px;">
+    <div th:each="f : ${fotos}" class="foto-card"
+         style="border: 1px solid #ccc; padding: 10px; width: 220px;">
+        <img th:src="@{/uploads/{x}(x=${f.imagen})}" th:alt="${f.descripcion}"
+             style="width: 100%; height: 150px; object-fit: cover;">
+        <p th:if="${f.descripcion != null}" th:text="${f.descripcion}"></p>
+        <form th:action="@{/admin/galeria/{id}/eliminar(id=${f.id})}" method="post"
+              onsubmit="return confirm('¿Eliminar esta foto?')">
+            <button type="submit">Eliminar</button>
+        </form>
+    </div>
+</div>
+</body>
+</html>
