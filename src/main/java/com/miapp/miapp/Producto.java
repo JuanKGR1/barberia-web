@@ -17,7 +17,7 @@ public class Producto {
     @Column(nullable = false)
     private BigDecimal precio;
 
-    @Column(nullable = false)
+
     private String imagen;
 
     @Column(nullable = false)
