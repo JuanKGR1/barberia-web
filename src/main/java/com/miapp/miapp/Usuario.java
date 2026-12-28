@@ -2,6 +2,8 @@ package com.miapp.miapp;
 
 import jakarta.persistence.*;
 
+import java.time.LocalDateTime;
+
 @Entity
 @Table(name = "usuarios")
 public class Usuario {
@@ -27,6 +29,9 @@ public class Usuario {
 
     @Column(name = "debe_cambiar_password", nullable = false)
     private boolean debeCambiarPassword = false;
+
+    @Column(name = "password_temporal_expira")
+    private LocalDateTime passwordTemporalExpira;
 
     // Genera aquí los getters y setters (Alt + Insert)
 
@@ -84,5 +89,13 @@ public class Usuario {
 
     public void setDebeCambiarPassword(boolean debeCambiarPassword) {
         this.debeCambiarPassword = debeCambiarPassword;
+    }
+
+    public LocalDateTime getPasswordTemporalExpira() {
+        return passwordTemporalExpira;
+    }
+
+    public void setPasswordTemporalExpira(LocalDateTime passwordTemporalExpira) {
+        this.passwordTemporalExpira = passwordTemporalExpira;
     }
 }

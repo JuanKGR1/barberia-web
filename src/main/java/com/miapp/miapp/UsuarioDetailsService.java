@@ -1,10 +1,12 @@
 package com.miapp.miapp;
-//Esta clase  Le explica a Spring Security cómo buscar un usuario en tu base de datos.
+
 import org.springframework.security.core.userdetails.User;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.core.userdetails.UserDetailsService;
 import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.stereotype.Service;
+
+import java.time.LocalDateTime;
 
 @Service
 public class UsuarioDetailsService implements UserDetailsService {
@@ -20,10 +22,14 @@ public class UsuarioDetailsService implements UserDetailsService {
         Usuario usuario = repository.findByEmail(email.trim().toLowerCase())
                 .orElseThrow(() -> new UsernameNotFoundException("Usuario no encontrado"));
 
+        LocalDateTime vence = usuario.getPasswordTemporalExpira();
+        boolean temporalVencida = vence != null && vence.isBefore(LocalDateTime.now());
+
         return User.withUsername(usuario.getEmail())
                 .password(usuario.getPassword())
                 .roles(usuario.getRol())
                 .disabled(!usuario.isActivo())
+                .credentialsExpired(temporalVencida)
                 .build();
     }
 }

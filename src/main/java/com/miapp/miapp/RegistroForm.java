@@ -2,6 +2,7 @@ package com.miapp.miapp;
 
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Pattern;
 import jakarta.validation.constraints.Size;
 //En esta clase se Guarda lo que escribe la persona y valida los datos.
 public class RegistroForm {
@@ -15,7 +16,7 @@ public class RegistroForm {
     private String email;
 
     @NotBlank(message = "La contraseña es obligatoria")
-    @Size(min = 8, max = 72, message = "La contraseña debe tener entre 8 y 72 caracteres")
+    @Pattern(regexp = ReglasPassword.REGEX, message = ReglasPassword.MENSAJE)
     private String password;
 
     // Genera aquí los getters y setters

@@ -40,6 +40,7 @@ public class UsuarioService {
 
         usuario.setPassword(passwordEncoder.encode(nueva));
         usuario.setDebeCambiarPassword(false);
+        usuario.setPasswordTemporalExpira(null);
         repository.save(usuario);
     }
 }

@@ -13,7 +13,9 @@
         <h1>Iniciar sesión</h1>
         <p class="auth-sub">Entra para reservar o gestionar tus citas.</p>
 
-        <p th:if="${param.error}" class="alerta error">Correo o contraseña incorrectos</p>
+        <p th:if="${param.error}" class="alerta error">
+            Correo o contraseña incorrectos. Si tu contraseña temporal venció, solicita una nueva.
+        </p>
         <p th:if="${param.logout}" class="alerta exito">Cerraste sesión correctamente</p>
 
         <form th:action="@{/login}" method="post">
@@ -29,6 +31,7 @@
         </form>
 
         <p class="auth-pie">¿No tienes cuenta? <a th:href="@{/registro}">Regístrate</a></p>
+        <p class="auth-pie"><a th:href="@{/recuperar}">¿Olvidaste tu contraseña?</a></p>
     </section>
 </main>
 

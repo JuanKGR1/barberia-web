@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <th:block th:replace="~{fragments/layout :: recursos}"></th:block>
+    <title>Recuperar contraseña</title>
+</head>
+<body class="publico">
+<div th:replace="~{fragments/layout :: cabeceraPublica}"></div>
+
+<main class="auth">
+    <section class="auth-card">
+        <h1>Recuperar contraseña</h1>
+        <p class="auth-sub">Escribe tu correo y te enviaremos una contraseña temporal.</p>
+
+        <p th:if="${param.enviado}" class="alerta exito">
+            Si el correo está registrado, te enviamos una contraseña temporal. Revisa tu bandeja de
+            entrada y la carpeta de spam. Es válida por 30 minutos y puedes pedir otra cada 5 minutos.
+        </p>
+
+        <form th:action="@{/recuperar}" method="post">
+            <div class="campo">
+                <label for="email">Correo</label>
+                <input type="email" id="email" name="email" required autofocus>
+            </div>
+            <button type="submit" class="btn-oro btn-bloque">Enviar contraseña temporal</button>
+        </form>
+
+        <p class="auth-pie"><a th:href="@{/login}">Volver a iniciar sesión</a></p>
+    </section>
+</main>
+
+<div th:replace="~{fragments/layout :: pie}"></div>
+</body>
+</html>

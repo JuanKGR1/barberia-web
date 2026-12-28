@@ -6,6 +6,8 @@ import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.multipart.MultipartFile;
 
 import java.security.SecureRandom;
+import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
 import java.util.Optional;
 
@@ -99,6 +101,7 @@ public class BarberoService {
         String temporal = generarPasswordTemporal();
         usuario.setPassword(passwordEncoder.encode(temporal));
         usuario.setDebeCambiarPassword(true);
+        usuario.setPasswordTemporalExpira(null);
         usuarioRepository.save(usuario);
         return temporal;
     }
@@ -111,10 +114,29 @@ public class BarberoService {
         perfil.setDescripcion(form.getDescripcion().trim());
     }
 
+    private static final String MINUSCULAS = "abcdefghjkmnpqrstuvwxyz";
+    private static final String MAYUSCULAS = "ABCDEFGHJKMNPQRSTUVWXYZ";
+    private static final String NUMEROS = "23456789";
+    private static final String SIMBOLOS = "!@#$%&*?";
+
     private String generarPasswordTemporal() {
+        String todos = MINUSCULAS + MAYUSCULAS + NUMEROS + SIMBOLOS;
+
+        // Un carácter de cada tipo, para cumplir siempre las reglas
+        List<Character> caracteres = new ArrayList<>();
+        caracteres.add(MINUSCULAS.charAt(random.nextInt(MINUSCULAS.length())));
+        caracteres.add(MAYUSCULAS.charAt(random.nextInt(MAYUSCULAS.length())));
+        caracteres.add(NUMEROS.charAt(random.nextInt(NUMEROS.length())));
+        caracteres.add(SIMBOLOS.charAt(random.nextInt(SIMBOLOS.length())));
+
+        while (caracteres.size() < ReglasPassword.MAX) {
+            caracteres.add(todos.charAt(random.nextInt(todos.length())));
+        }
+        Collections.shuffle(caracteres, random);
+
         StringBuilder sb = new StringBuilder();
-        for (int i = 0; i < 10; i++) {
-            sb.append(CARACTERES.charAt(random.nextInt(CARACTERES.length())));
+        for (char c : caracteres) {
+            sb.append(c);
         }
         return sb.toString();
     }

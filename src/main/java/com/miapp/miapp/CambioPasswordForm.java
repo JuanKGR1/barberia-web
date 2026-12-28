@@ -1,6 +1,7 @@
 package com.miapp.miapp;
 
 import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Pattern;
 import jakarta.validation.constraints.Size;
 
 public class CambioPasswordForm {
@@ -9,7 +10,7 @@ public class CambioPasswordForm {
     private String passwordActual;
 
     @NotBlank(message = "Escribe la nueva contraseña")
-    @Size(min = 8, max = 72, message = "La nueva contraseña debe tener entre 8 y 72 caracteres")
+    @Pattern(regexp = ReglasPassword.REGEX, message = ReglasPassword.MENSAJE)
     private String passwordNueva;
 
     @NotBlank(message = "Confirma la nueva contraseña")
